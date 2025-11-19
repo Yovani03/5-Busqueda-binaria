@@ -1,5 +1,7 @@
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +27,7 @@ public class BusquedaBinaria {
         
         return numeros;
     }
-    // los datos de este metodo tienen que estar ordenados
+
     public void imprimirLista(List<Integer> lista) {
         System.out.println(lista);
     }
@@ -39,16 +41,23 @@ public class BusquedaBinaria {
             int valorCentro = lista.get(centro);
 
             if (valorCentro == objetivo) {
-                return centro; // Encontrado y devolver la posicion
+                return centro; 
             }
-            // metodo de busqueda binaria
+
             if (valorCentro < objetivo) {
-                bajo = centro + 1; // Buscar en la mitad derecha
+                bajo = centro + 1; 
             } else {
-                alto = centro - 1; // Buscar en la mitad izquierda
+                alto = centro - 1; 
             }
         }
-        
-        return -1; // No encontrado
+        return -1; 
+    }
+
+    public void escribirResultado(String rutaArchivo, String mensaje) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(rutaArchivo))) {
+            writer.write(mensaje);
+        } catch (IOException e) {
+            System.out.println("Error al guardar resultado");
+        }
     }
 }
