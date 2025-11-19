@@ -18,19 +18,37 @@ public class BusquedaBinaria {
                 }
             }
         } catch (IOException e) {
-            System.out.println("Error al cargar el archivo");
+            System.out.println("Error al leer archivo");
         } catch (NumberFormatException e) {
-            System.out.println("Error, solo ingresar numeros");
+            System.out.println("Error dato no es numero");
         }
         
         return numeros;
     }
-
+    // los datos de este metodo tienen que estar ordenados
     public void imprimirLista(List<Integer> lista) {
         System.out.println(lista);
     }
 
     public int buscar(List<Integer> lista, int objetivo) {
-        return -1; 
+        int bajo = 0;
+        int alto = lista.size() - 1;
+
+        while (bajo <= alto) {
+            int centro = bajo + (alto - bajo) / 2;
+            int valorCentro = lista.get(centro);
+
+            if (valorCentro == objetivo) {
+                return centro; // Encontrado y devolver la posicion
+            }
+            // metodo de busqueda binaria
+            if (valorCentro < objetivo) {
+                bajo = centro + 1; // Buscar en la mitad derecha
+            } else {
+                alto = centro - 1; // Buscar en la mitad izquierda
+            }
+        }
+        
+        return -1; // No encontrado
     }
 }
